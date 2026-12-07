@@ -1,4 +1,7 @@
 conda_build_tool: rattler-build
+build_platform:
+  # Xcode 26 targets x86_64 too; tests run under Rosetta on the arm64 runner.
+  osx_64: osx_arm64
 provider:
   osx_arm64: github_actions
 github:
