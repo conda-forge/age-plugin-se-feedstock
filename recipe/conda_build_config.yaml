@@ -2,3 +2,7 @@
 # APIs that are only available on macOS 26 and the Swift 6.2 toolchain (Xcode 26).
 c_stdlib_version:  # [osx]
   - "26.0"         # [osx]
+# The Swift 6.2 toolchain (Xcode 26) and a macOS 26 host (for testing against
+# the `__osx >=26.0` run export) are only available on the macOS 26 runners.
+github_actions_labels:  # [osx and arm64]
+  - macos-26            # [osx and arm64]
