@@ -18,9 +18,18 @@ fi
 # Use the macOS SDK of the selected Xcode, not one set by the conda environment.
 unset SDKROOT
 
-swift build -c release --disable-sandbox
+# Build for the target platform explicitly, so that osx-64 can be built on an
+# arm64 runner.
+case "${target_platform}" in
+  osx-64) swift_arch=x86_64 ;;
+  osx-arm64) swift_arch=arm64 ;;
+  *) echo "Unsupported target platform: ${target_platform}" >&2; exit 1 ;;
+esac
+swift_flags=(-c release --disable-sandbox --triple "${swift_arch}-apple-macosx26.0")
+
+swift build "${swift_flags[@]}"
 install -d "${PREFIX}/bin"
-install "$(swift build -c release --disable-sandbox --show-bin-path)/age-plugin-se" "${PREFIX}/bin/"
+install "$(swift build "${swift_flags[@]}" --show-bin-path)/age-plugin-se" "${PREFIX}/bin/"
 
 install -d "${PREFIX}/share/man/man1"
 sed "s/@VERSION@/${PKG_VERSION}/g" Documentation/age-plugin-se.1.scd | scdoc > "${PREFIX}/share/man/man1/age-plugin-se.1"
